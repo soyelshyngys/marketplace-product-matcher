@@ -1,0 +1,162 @@
+[
+  {
+    "query": {
+      "sku": "TRAIN-1-A",
+      "title": "PineCircuit PC-Q80 managed network switch eight ports",
+      "brand": "PineCircuit",
+      "part": "PC-Q80"
+    },
+    "match": {
+      "sku": "TRAIN-1-B",
+      "title": "8-port managed switch PineCircuit PC-Q80",
+      "brand": "PineCircuit",
+      "part": "PC-Q80"
+    },
+    "rival": {
+      "sku": "TRAIN-1-C",
+      "title": "PineCircuit PC-Q82 managed network switch eight ports",
+      "brand": "PineCircuit",
+      "part": "PC-Q82"
+    }
+  },
+  {
+    "query": {
+      "sku": "TRAIN-1-A",
+      "title": "PineCircuit PC-Q80 managed network switch eight ports",
+      "brand": "PineCircuit",
+      "part": ""
+    },
+    "match": {
+      "sku": "TRAIN-1-B",
+      "title": "8-port managed switch PineCircuit PC-Q80",
+      "brand": "PineCircuit",
+      "part": ""
+    },
+    "rival": {
+      "sku": "TRAIN-2-B",
+      "title": "controller temperature display MistralBench MB-T45",
+      "brand": "MistralBench",
+      "part": ""
+    }
+  },
+  {
+    "query": {
+      "sku": "TRAIN-2-A",
+      "title": "MistralBench MB-T45 digital temperature controller",
+      "brand": "MistralBench",
+      "part": "MB-T45"
+    },
+    "match": {
+      "sku": "TRAIN-2-B",
+      "title": "controller temperature display MistralBench MB-T45",
+      "brand": "MistralBench",
+      "part": "MB-T45"
+    },
+    "rival": {
+      "sku": "TRAIN-2-C",
+      "title": "MistralBench MB-T46 digital temperature controller",
+      "brand": "MistralBench",
+      "part": "MB-T46"
+    }
+  },
+  {
+    "query": {
+      "sku": "TRAIN-2-A",
+      "title": "MistralBench MB-T45 digital temperature controller",
+      "brand": "MistralBench",
+      "part": ""
+    },
+    "match": {
+      "sku": "TRAIN-2-B",
+      "title": "controller temperature display MistralBench MB-T45",
+      "brand": "MistralBench",
+      "part": ""
+    },
+    "rival": {
+      "sku": "TRAIN-3-B",
+      "title": "USB video camera AmberArray AA-F12",
+      "brand": "AmberArray",
+      "part": ""
+    }
+  },
+  {
+    "query": {
+      "sku": "TRAIN-3-A",
+      "title": "AmberArray AA-F12 desk camera 1080p",
+      "brand": "AmberArray",
+      "part": "AA-F12"
+    },
+    "match": {
+      "sku": "TRAIN-3-B",
+      "title": "USB video camera AmberArray AA-F12",
+      "brand": "AmberArray",
+      "part": "AA-F12"
+    },
+    "rival": {
+      "sku": "TRAIN-3-C",
+      "title": "AmberArray AA-F14 desk camera 1080p",
+      "brand": "AmberArray",
+      "part": "AA-F14"
+    }
+  },
+  {
+    "query": {
+      "sku": "TRAIN-3-A",
+      "title": "AmberArray AA-F12 desk camera 1080p",
+      "brand": "AmberArray",
+      "part": ""
+    },
+    "match": {
+      "sku": "TRAIN-3-B",
+      "title": "USB video camera AmberArray AA-F12",
+      "brand": "AmberArray",
+      "part": ""
+    },
+    "rival": {
+      "sku": "TRAIN-4-B",
+      "title": "external mobile drive QuartzHaven QH-D31",
+      "brand": "QuartzHaven",
+      "part": ""
+    }
+  },
+  {
+    "query": {
+      "sku": "TRAIN-4-A",
+      "title": "QuartzHaven QH-D31 portable backup drive",
+      "brand": "QuartzHaven",
+      "part": "QH-D31"
+    },
+    "match": {
+      "sku": "TRAIN-4-B",
+      "title": "external mobile drive QuartzHaven QH-D31",
+      "brand": "QuartzHaven",
+      "part": "QH-D31"
+    },
+    "rival": {
+      "sku": "TRAIN-4-C",
+      "title": "QuartzHaven QH-D33 portable backup drive",
+      "brand": "QuartzHaven",
+      "part": "QH-D33"
+    }
+  },
+  {
+    "query": {
+      "sku": "TRAIN-4-A",
+      "title": "QuartzHaven QH-D31 portable backup drive",
+      "brand": "QuartzHaven",
+      "part": ""
+    },
+    "match": {
+      "sku": "TRAIN-4-B",
+      "title": "external mobile drive QuartzHaven QH-D31",
+      "brand": "QuartzHaven",
+      "part": ""
+    },
+    "rival": {
+      "sku": "TRAIN-1-B",
+      "title": "8-port managed switch PineCircuit PC-Q80",
+      "brand": "PineCircuit",
+      "part": ""
+    }
+  }
+]

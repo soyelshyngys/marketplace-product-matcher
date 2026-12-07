@@ -1,14 +1,11 @@
-"""Rank seller listings and assess purchase equivalence from declared fields."""
+"""Candidate generation and pairwise ranking for catalog identity."""
 
+import re
 from collections import Counter
 from dataclasses import dataclass
 from math import exp, fsum, log, sqrt, sumprod
-import re
-import unicodedata
 
-
-def normalize(text: str) -> str:
-    return " ".join(unicodedata.normalize("NFKC", text).casefold().replace("ё", "е").split())
+from .offers import Offer, normalize, same_model
 
 
 def words(title: str) -> frozenset[str]:
@@ -21,34 +18,9 @@ def trigrams(title: str) -> frozenset[str]:
 
 
 @dataclass(frozen=True)
-class Offer:
-    sku: str
-    title: str
-    brand: str
-    part: str
-    pack_size: int | None = None
-    configuration: str | None = None
-    condition: str | None = None
-    orderable: bool | None = None
-    warranty_months: int | None = None
-
-
-@dataclass(frozen=True)
 class RankedOffer:
     offer: Offer
     score: float
-
-
-@dataclass(frozen=True)
-class Decision:
-    candidate: RankedOffer | None
-    status: str
-    evidence: tuple[str, ...]
-
-
-def same_model(left: Offer, right: Offer) -> bool:
-    brand, part = normalize(left.brand), normalize(left.part)
-    return bool(brand and part and brand == normalize(right.brand) and part == normalize(right.part))
 
 
 # These features score catalog identity. The checkout fields have their own policy.
@@ -86,7 +58,24 @@ class Catalog:
         total = fsum(self.idf.get(word, self.unknown_idf) for word in left | right)
         return shared / total if total else 0.0
 
+    def rank_by_words(self, query: Offer, *, exact_model_first: bool = False) -> list[RankedOffer]:
+        query_words = words(query.title)
+        rows = [
+            RankedOffer(offer, self.word_overlap(query_words, self.words[offer.sku]))
+            for offer in self.offers
+        ]
+        return sorted(
+            rows,
+            key=lambda row: (
+                not (exact_model_first and same_model(query, row.offer)),
+                -row.score,
+                row.offer.sku,
+            ),
+        )
+
     def rank(self, query: Offer, weights: tuple[float, ...], limit: int = 30) -> list[RankedOffer]:
+        if limit < 0:
+            raise ValueError("Candidate limit must be non-negative")
         features = self.features(query)
         by_title = sorted(self.offers, key=lambda offer: (-features[offer.sku][0], offer.sku))
         by_words = sorted(self.offers, key=lambda offer: (-features[offer.sku][1], offer.sku))
@@ -122,28 +111,3 @@ def fit_ranker(examples: tuple[tuple[Offer, Offer, Offer], ...]) -> tuple[float,
                 gradient[i] -= factor * value
         weights = [weight - 0.25 * step for weight, step in zip(weights, gradient, strict=True)]
     return tuple(weights)
-
-
-def assess_purchase(query: Offer, ranked: list[RankedOffer]) -> Decision:
-    if not ranked:
-        return Decision(None, "review", ("The destination catalog returned no candidate.",))
-    candidate = ranked[0]
-    other = candidate.offer
-    issues = []
-    if not same_model(query, other):
-        issues.append("The listings lack a shared explicit brand and model.")
-    if query.orderable is not True or other.orderable is not True:
-        issues.append("Both listings must explicitly be orderable.")
-    for label, left, right in (
-        ("Pack size", query.pack_size, other.pack_size),
-        ("Configuration", query.configuration, other.configuration),
-        ("Condition", query.condition, other.condition),
-        ("Warranty months", query.warranty_months, other.warranty_months),
-    ):
-        if left is None or right is None:
-            issues.append(f"{label} is missing on at least one listing.")
-        elif left != right:
-            issues.append(f"{label} differs ({query.sku}: {left}, {other.sku}: {right}).")
-    if issues:
-        return Decision(candidate, "review", tuple(issues))
-    return Decision(candidate, "equivalent", ("Model, pack, configuration, condition, availability, and warranty agree.",))

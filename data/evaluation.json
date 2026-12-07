@@ -1,0 +1,340 @@
+[
+  {
+    "name": "Same model, different pack",
+    "query": {
+      "sku": "FICTION-A-101",
+      "title": "FableRelay FR-510 outdoor bridge, five radios",
+      "brand": "FableRelay",
+      "part": "FR-510",
+      "pack_size": 5,
+      "configuration": "outdoor bridge, 5 GHz",
+      "condition": "new",
+      "orderable": true,
+      "warranty_months": 12
+    },
+    "candidates": [
+      {
+        "sku": "FICTION-B-201",
+        "title": "Outdoor wireless bridge FR-510 by FableRelay, single unit",
+        "brand": "FableRelay",
+        "part": "FR-510",
+        "pack_size": 1,
+        "configuration": "outdoor bridge, 5 GHz",
+        "condition": "new",
+        "orderable": true,
+        "warranty_months": 12
+      },
+      {
+        "sku": "FICTION-B-202",
+        "title": "FableRelay FR-520 outdoor bridge, five radios",
+        "brand": "FableRelay",
+        "part": "FR-520",
+        "pack_size": 5,
+        "configuration": "outdoor bridge, 5 GHz",
+        "condition": "new",
+        "orderable": true,
+        "warranty_months": 12
+      }
+    ],
+    "catalog_match": "FICTION-B-201",
+    "equivalent_offer": null
+  },
+  {
+    "name": "Same model and purchase fields",
+    "query": {
+      "sku": "FICTION-A-102",
+      "title": "ClearFern CF-24D1, 24-inch IPS monitor",
+      "brand": "ClearFern",
+      "part": "CF-24D1",
+      "pack_size": 1,
+      "configuration": "24-inch IPS",
+      "condition": "new",
+      "orderable": true,
+      "warranty_months": 24
+    },
+    "candidates": [
+      {
+        "sku": "FICTION-B-203",
+        "title": "ClearFern desktop display CF-24D1",
+        "brand": "ClearFern",
+        "part": "CF-24D1",
+        "pack_size": 1,
+        "configuration": "24-inch IPS",
+        "condition": "new",
+        "orderable": true,
+        "warranty_months": 24
+      },
+      {
+        "sku": "FICTION-B-204",
+        "title": "ClearFern CF-24D2, 24-inch VA monitor",
+        "brand": "ClearFern",
+        "part": "CF-24D2",
+        "pack_size": 1,
+        "configuration": "24-inch VA",
+        "condition": "new",
+        "orderable": true,
+        "warranty_months": 24
+      }
+    ],
+    "catalog_match": "FICTION-B-203",
+    "equivalent_offer": "FICTION-B-203"
+  },
+  {
+    "name": "Missing counterpart",
+    "query": {
+      "sku": "FICTION-A-102",
+      "title": "ClearFern CF-24D1, 24-inch IPS monitor",
+      "brand": "ClearFern",
+      "part": "CF-24D1",
+      "pack_size": 1,
+      "configuration": "24-inch IPS",
+      "condition": "new",
+      "orderable": true,
+      "warranty_months": 24
+    },
+    "candidates": [
+      {
+        "sku": "FICTION-B-201",
+        "title": "Outdoor wireless bridge FR-510 by FableRelay, single unit",
+        "brand": "FableRelay",
+        "part": "FR-510",
+        "pack_size": 1,
+        "configuration": "outdoor bridge, 5 GHz",
+        "condition": "new",
+        "orderable": true,
+        "warranty_months": 12
+      },
+      {
+        "sku": "FICTION-B-202",
+        "title": "FableRelay FR-520 outdoor bridge, five radios",
+        "brand": "FableRelay",
+        "part": "FR-520",
+        "pack_size": 5,
+        "configuration": "outdoor bridge, 5 GHz",
+        "condition": "new",
+        "orderable": true,
+        "warranty_months": 12
+      },
+      {
+        "sku": "FICTION-B-204",
+        "title": "ClearFern CF-24D2, 24-inch VA monitor",
+        "brand": "ClearFern",
+        "part": "CF-24D2",
+        "pack_size": 1,
+        "configuration": "24-inch VA",
+        "condition": "new",
+        "orderable": true,
+        "warranty_months": 24
+      }
+    ],
+    "catalog_match": null,
+    "equivalent_offer": null
+  },
+  {
+    "name": "Refurbished offer",
+    "query": {
+      "sku": "S-A1",
+      "title": "LanternPeak LP-S8 8-port managed network switch",
+      "brand": "LanternPeak",
+      "part": "LP-S8",
+      "pack_size": 1,
+      "configuration": "8 PoE ports",
+      "condition": "new",
+      "orderable": true,
+      "warranty_months": 24
+    },
+    "candidates": [
+      {
+        "sku": "S-B1",
+        "title": "LP-S8 network switch (refurbished)",
+        "brand": "LanternPeak",
+        "part": "LP-S8",
+        "pack_size": 1,
+        "configuration": "8 PoE ports",
+        "condition": "refurbished",
+        "orderable": true,
+        "warranty_months": 24
+      },
+      {
+        "sku": "S-B2",
+        "title": "LanternPeak LP-S8R 8-port managed network switch",
+        "brand": "LanternPeak",
+        "part": "LP-S8R",
+        "pack_size": 1,
+        "configuration": "8 PoE ports",
+        "condition": "new",
+        "orderable": true,
+        "warranty_months": 24
+      }
+    ],
+    "catalog_match": "S-B1",
+    "equivalent_offer": null
+  },
+  {
+    "name": "Model code missing from the query",
+    "query": {
+      "sku": "K-A1",
+      "title": "VioletForge 84-key wireless mechanical keyboard",
+      "brand": "VioletForge",
+      "part": "",
+      "pack_size": 1,
+      "configuration": "84 keys, US",
+      "condition": "new",
+      "orderable": true,
+      "warranty_months": 12
+    },
+    "candidates": [
+      {
+        "sku": "K-B1",
+        "title": "VioletForge compact WK84 typing board",
+        "brand": "VioletForge",
+        "part": "WK84",
+        "pack_size": 1,
+        "configuration": "84 keys, US",
+        "condition": "new",
+        "orderable": true,
+        "warranty_months": 12
+      },
+      {
+        "sku": "K-B2",
+        "title": "CopperFold 84-key wireless mechanical keyboard",
+        "brand": "CopperFold",
+        "part": "CF84",
+        "pack_size": 1,
+        "configuration": "84 keys, US",
+        "condition": "new",
+        "orderable": true,
+        "warranty_months": 12
+      }
+    ],
+    "catalog_match": "K-B1",
+    "equivalent_offer": "K-B1"
+  },
+  {
+    "name": "Same-brand lookalike without a query code",
+    "query": {
+      "sku": "H-A1",
+      "title": "MintHarbor studio headphones silver",
+      "brand": "MintHarbor",
+      "part": "",
+      "pack_size": 1,
+      "configuration": "silver, closed back",
+      "condition": "new",
+      "orderable": true,
+      "warranty_months": 12
+    },
+    "candidates": [
+      {
+        "sku": "H-B1",
+        "title": "MintHarbor N7 reference headset nickel",
+        "brand": "MintHarbor",
+        "part": "MH-N7",
+        "pack_size": 1,
+        "configuration": "silver, closed back",
+        "condition": "new",
+        "orderable": true,
+        "warranty_months": 12
+      },
+      {
+        "sku": "H-B2",
+        "title": "MintHarbor studio headphones silver N8",
+        "brand": "MintHarbor",
+        "part": "MH-N8",
+        "pack_size": 1,
+        "configuration": "silver, open back",
+        "condition": "new",
+        "orderable": true,
+        "warranty_months": 12
+      }
+    ],
+    "catalog_match": "H-B1",
+    "equivalent_offer": "H-B1"
+  },
+  {
+    "name": "Out of stock",
+    "query": {
+      "sku": "A-A1",
+      "title": "OpalStep OP-H3 USB-C travel hub",
+      "brand": "OpalStep",
+      "part": "OP-H3",
+      "pack_size": 1,
+      "configuration": "HDMI plus three ports",
+      "condition": "new",
+      "orderable": true,
+      "warranty_months": 12
+    },
+    "candidates": [
+      {
+        "sku": "A-B1",
+        "title": "OpalStep OP-H3 USB-C travel hub",
+        "brand": "OpalStep",
+        "part": "OP-H3",
+        "pack_size": 1,
+        "configuration": "HDMI plus three ports",
+        "condition": "new",
+        "orderable": false,
+        "warranty_months": 12
+      }
+    ],
+    "catalog_match": "A-B1",
+    "equivalent_offer": null
+  },
+  {
+    "name": "Warranty missing on the matching listing",
+    "query": {
+      "sku": "D-A1",
+      "title": "WillowVale WV-N400 2 TB portable drive",
+      "brand": "WillowVale",
+      "part": "WV-N400",
+      "pack_size": 1,
+      "configuration": "2 TB",
+      "condition": "new",
+      "orderable": true,
+      "warranty_months": 36
+    },
+    "candidates": [
+      {
+        "sku": "D-B1",
+        "title": "WillowVale WV-N400 2 TB portable drive",
+        "brand": "WillowVale",
+        "part": "WV-N400",
+        "pack_size": 1,
+        "configuration": "2 TB",
+        "condition": "new",
+        "orderable": true
+      }
+    ],
+    "catalog_match": "D-B1",
+    "equivalent_offer": "D-B1"
+  },
+  {
+    "name": "Charger omitted from the declared fields",
+    "query": {
+      "sku": "M-A1",
+      "title": "CinderVale CV-L2 battery work light",
+      "brand": "CinderVale",
+      "part": "CV-L2",
+      "pack_size": 1,
+      "configuration": "18 V work light",
+      "condition": "new",
+      "orderable": true,
+      "warranty_months": 24
+    },
+    "candidates": [
+      {
+        "sku": "M-B1",
+        "title": "CinderVale CV-L2 battery work light",
+        "brand": "CinderVale",
+        "part": "CV-L2",
+        "pack_size": 1,
+        "configuration": "18 V work light",
+        "condition": "new",
+        "orderable": true,
+        "warranty_months": 24
+      }
+    ],
+    "catalog_match": "M-B1",
+    "equivalent_offer": null,
+    "reference_note": "Fictional ground truth: M-A1 includes a charger and M-B1 does not. Neither record declares accessories."
+  }
+]
