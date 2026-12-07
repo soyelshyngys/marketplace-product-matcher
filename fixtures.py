@@ -24,13 +24,22 @@ def load_training() -> tuple[tuple[Offer, Offer, Offer], ...]:
     return tuple((Offer(**row["query"]), Offer(**row["match"]), Offer(**row["rival"])) for row in rows)
 
 
+def load_offer(row: dict) -> Offer:
+    accessories = row.get("included_accessories")
+    if accessories is None:
+        return Offer(**row)
+    if not isinstance(accessories, list) or not all(isinstance(item, str) for item in accessories):
+        raise ValueError(f"Offer {row['sku']} needs an array of accessory names or null")
+    return Offer(**(row | {"included_accessories": tuple(accessories)}))
+
+
 def load_scenarios() -> tuple[Scenario, ...]:
     rows = json.loads((DATA / "evaluation.json").read_text(encoding="utf-8"))
     return tuple(
         Scenario(
             row["name"],
-            Offer(**row["query"]),
-            Catalog(tuple(Offer(**candidate) for candidate in row["candidates"])),
+            load_offer(row["query"]),
+            Catalog(tuple(load_offer(candidate) for candidate in row["candidates"])),
             row["catalog_match"],
             row["equivalent_offer"],
             row.get("reference_note"),

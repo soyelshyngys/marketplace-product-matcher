@@ -29,7 +29,8 @@ FEATURES = ("title_similarity", "word_overlap", "same_brand", "same_model", "par
 
 class Catalog:
     def __init__(self, offers: tuple[Offer, ...]):
-        if len({offer.sku for offer in offers}) != len(offers):
+        self._by_sku = {offer.sku: offer for offer in offers}
+        if len(self._by_sku) != len(offers):
             raise ValueError("Each catalog SKU must be unique")
         self.offers = offers
         self.words = {offer.sku: words(offer.title) for offer in offers}
@@ -41,17 +42,19 @@ class Catalog:
     def features(self, query: Offer) -> dict[str, tuple[float, ...]]:
         source_words, source_chars = words(query.title), trigrams(query.title)
         source_brand, source_part = normalize(query.brand), normalize(query.part)
-        return {
-            offer.sku: (
-                len(source_chars & self.trigrams[offer.sku])
-                / max(1, sqrt(len(source_chars) * len(self.trigrams[offer.sku]))),
+        features = {}
+        for offer in self.offers:
+            target_chars = self.trigrams[offer.sku]
+            target_part = normalize(offer.part)
+            same_brand = bool(source_brand) and source_brand == normalize(offer.brand)
+            features[offer.sku] = (
+                len(source_chars & target_chars) / max(1, sqrt(len(source_chars) * len(target_chars))),
                 self.word_overlap(source_words, self.words[offer.sku]),
-                float(bool(source_brand) and source_brand == normalize(offer.brand)),
-                float(same_model(query, offer)),
-                float(bool(source_part and offer.part) and source_part != normalize(offer.part)),
+                float(same_brand),
+                float(same_brand and bool(source_part) and source_part == target_part),
+                float(bool(source_part and target_part) and source_part != target_part),
             )
-            for offer in self.offers
-        }
+        return features
 
     def word_overlap(self, left: frozenset[str], right: frozenset[str]) -> float:
         shared = fsum(self.idf.get(word, self.unknown_idf) for word in left & right)
@@ -60,35 +63,38 @@ class Catalog:
 
     def rank_by_words(self, query: Offer, *, exact_model_first: bool = False) -> list[RankedOffer]:
         query_words = words(query.title)
-        rows = [
-            RankedOffer(offer, self.word_overlap(query_words, self.words[offer.sku]))
-            for offer in self.offers
-        ]
-        return sorted(
-            rows,
-            key=lambda row: (
-                not (exact_model_first and same_model(query, row.offer)),
-                -row.score,
-                row.offer.sku,
-            ),
-        )
+        rows = []
+        for offer in self.offers:
+            exact = exact_model_first and same_model(query, offer)
+            overlap = self.word_overlap(query_words, self.words[offer.sku])
+            if exact or overlap > 0:
+                rows.append((not exact, RankedOffer(offer, overlap)))
+        rows.sort(key=lambda item: (item[0], -item[1].score, item[1].offer.sku))
+        return [row for _, row in rows]
 
-    def rank(self, query: Offer, weights: tuple[float, ...], limit: int = 30) -> list[RankedOffer]:
+    def _shortlist(self, features: dict[str, tuple[float, ...]], limit: int) -> list[RankedOffer]:
         if limit < 0:
             raise ValueError("Candidate limit must be non-negative")
-        features = self.features(query)
-        by_title = sorted(self.offers, key=lambda offer: (-features[offer.sku][0], offer.sku))
-        by_words = sorted(self.offers, key=lambda offer: (-features[offer.sku][1], offer.sku))
         priority: Counter[str] = Counter()
-        for ranking in (by_title, by_words):
-            for rank, offer in enumerate(ranking[:limit], 1):
-                priority[offer.sku] += 1 / (25 + rank)
-        for offer in self.offers:
-            if same_model(query, offer):
-                priority[offer.sku] += 1
+        for feature in (0, 1):
+            hits = (sku for sku, values in features.items() if values[feature] > 0)
+            ranking = sorted(hits, key=lambda sku: (-features[sku][feature], sku))
+            for rank, sku in enumerate(ranking[:limit], 1):
+                priority[sku] += 1 / (25 + rank)
+        for sku, values in features.items():
+            if values[3]:
+                priority[sku] += 1
         shortlist = sorted(priority, key=lambda sku: (-priority[sku], sku))[:limit]
-        offers_by_sku = {offer.sku: offer for offer in self.offers}
-        ranked = [RankedOffer(offers_by_sku[sku], sumprod(weights, features[sku])) for sku in shortlist]
+        return [RankedOffer(self._by_sku[sku], priority[sku]) for sku in shortlist]
+
+    def retrieve(self, query: Offer, limit: int = 30) -> list[RankedOffer]:
+        """Return the shortlist in retrieval order, before applying the learned scores."""
+        return self._shortlist(self.features(query), limit)
+
+    def rank(self, query: Offer, weights: tuple[float, ...], limit: int = 30) -> list[RankedOffer]:
+        features = self.features(query)
+        shortlist = self._shortlist(features, limit)
+        ranked = [RankedOffer(row.offer, sumprod(weights, features[row.offer.sku])) for row in shortlist]
         return sorted(ranked, key=lambda row: (-row.score, row.offer.sku))
 
 

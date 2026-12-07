@@ -10,7 +10,8 @@
       "configuration": "outdoor bridge, 5 GHz",
       "condition": "new",
       "orderable": true,
-      "warranty_months": 12
+      "warranty_months": 12,
+      "included_accessories": []
     },
     "candidates": [
       {
@@ -22,7 +23,8 @@
         "configuration": "outdoor bridge, 5 GHz",
         "condition": "new",
         "orderable": true,
-        "warranty_months": 12
+        "warranty_months": 12,
+        "included_accessories": []
       },
       {
         "sku": "FICTION-B-202",
@@ -33,7 +35,8 @@
         "configuration": "outdoor bridge, 5 GHz",
         "condition": "new",
         "orderable": true,
-        "warranty_months": 12
+        "warranty_months": 12,
+        "included_accessories": []
       }
     ],
     "catalog_match": "FICTION-B-201",
@@ -50,7 +53,8 @@
       "configuration": "24-inch IPS",
       "condition": "new",
       "orderable": true,
-      "warranty_months": 24
+      "warranty_months": 24,
+      "included_accessories": []
     },
     "candidates": [
       {
@@ -62,7 +66,8 @@
         "configuration": "24-inch IPS",
         "condition": "new",
         "orderable": true,
-        "warranty_months": 24
+        "warranty_months": 24,
+        "included_accessories": []
       },
       {
         "sku": "FICTION-B-204",
@@ -73,7 +78,8 @@
         "configuration": "24-inch VA",
         "condition": "new",
         "orderable": true,
-        "warranty_months": 24
+        "warranty_months": 24,
+        "included_accessories": []
       }
     ],
     "catalog_match": "FICTION-B-203",
@@ -90,7 +96,8 @@
       "configuration": "24-inch IPS",
       "condition": "new",
       "orderable": true,
-      "warranty_months": 24
+      "warranty_months": 24,
+      "included_accessories": []
     },
     "candidates": [
       {
@@ -102,7 +109,8 @@
         "configuration": "outdoor bridge, 5 GHz",
         "condition": "new",
         "orderable": true,
-        "warranty_months": 12
+        "warranty_months": 12,
+        "included_accessories": []
       },
       {
         "sku": "FICTION-B-202",
@@ -113,7 +121,8 @@
         "configuration": "outdoor bridge, 5 GHz",
         "condition": "new",
         "orderable": true,
-        "warranty_months": 12
+        "warranty_months": 12,
+        "included_accessories": []
       },
       {
         "sku": "FICTION-B-204",
@@ -124,7 +133,8 @@
         "configuration": "24-inch VA",
         "condition": "new",
         "orderable": true,
-        "warranty_months": 24
+        "warranty_months": 24,
+        "included_accessories": []
       }
     ],
     "catalog_match": null,
@@ -141,7 +151,8 @@
       "configuration": "8 PoE ports",
       "condition": "new",
       "orderable": true,
-      "warranty_months": 24
+      "warranty_months": 24,
+      "included_accessories": []
     },
     "candidates": [
       {
@@ -153,7 +164,8 @@
         "configuration": "8 PoE ports",
         "condition": "refurbished",
         "orderable": true,
-        "warranty_months": 24
+        "warranty_months": 24,
+        "included_accessories": []
       },
       {
         "sku": "S-B2",
@@ -164,7 +176,8 @@
         "configuration": "8 PoE ports",
         "condition": "new",
         "orderable": true,
-        "warranty_months": 24
+        "warranty_months": 24,
+        "included_accessories": []
       }
     ],
     "catalog_match": "S-B1",
@@ -181,7 +194,8 @@
       "configuration": "84 keys, US",
       "condition": "new",
       "orderable": true,
-      "warranty_months": 12
+      "warranty_months": 12,
+      "included_accessories": []
     },
     "candidates": [
       {
@@ -193,7 +207,8 @@
         "configuration": "84 keys, US",
         "condition": "new",
         "orderable": true,
-        "warranty_months": 12
+        "warranty_months": 12,
+        "included_accessories": []
       },
       {
         "sku": "K-B2",
@@ -204,7 +219,8 @@
         "configuration": "84 keys, US",
         "condition": "new",
         "orderable": true,
-        "warranty_months": 12
+        "warranty_months": 12,
+        "included_accessories": []
       }
     ],
     "catalog_match": "K-B1",
@@ -221,7 +237,8 @@
       "configuration": "silver, closed back",
       "condition": "new",
       "orderable": true,
-      "warranty_months": 12
+      "warranty_months": 12,
+      "included_accessories": []
     },
     "candidates": [
       {
@@ -233,7 +250,8 @@
         "configuration": "silver, closed back",
         "condition": "new",
         "orderable": true,
-        "warranty_months": 12
+        "warranty_months": 12,
+        "included_accessories": []
       },
       {
         "sku": "H-B2",
@@ -244,7 +262,8 @@
         "configuration": "silver, open back",
         "condition": "new",
         "orderable": true,
-        "warranty_months": 12
+        "warranty_months": 12,
+        "included_accessories": []
       }
     ],
     "catalog_match": "H-B1",
@@ -261,7 +280,8 @@
       "configuration": "HDMI plus three ports",
       "condition": "new",
       "orderable": true,
-      "warranty_months": 12
+      "warranty_months": 12,
+      "included_accessories": []
     },
     "candidates": [
       {
@@ -273,7 +293,8 @@
         "configuration": "HDMI plus three ports",
         "condition": "new",
         "orderable": false,
-        "warranty_months": 12
+        "warranty_months": 12,
+        "included_accessories": []
       }
     ],
     "catalog_match": "A-B1",
@@ -290,7 +311,8 @@
       "configuration": "2 TB",
       "condition": "new",
       "orderable": true,
-      "warranty_months": 36
+      "warranty_months": 36,
+      "included_accessories": []
     },
     "candidates": [
       {
@@ -301,7 +323,8 @@
         "pack_size": 1,
         "configuration": "2 TB",
         "condition": "new",
-        "orderable": true
+        "orderable": true,
+        "included_accessories": []
       }
     ],
     "catalog_match": "D-B1",

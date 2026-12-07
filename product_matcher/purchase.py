@@ -14,6 +14,13 @@ class Decision:
     evidence: tuple[str, ...]
 
 
+def normalized_accessories(items: tuple[str, ...] | None) -> tuple[str, ...] | None:
+    if items is None:
+        return None
+    normalized = tuple(sorted(normalize(item) for item in items))
+    return normalized if all(normalized) else None
+
+
 def assess_purchase(query: Offer, ranked: list[RankedOffer]) -> Decision:
     if not ranked:
         return Decision(None, "review", ("The destination catalog returned no candidate.",))
@@ -36,6 +43,16 @@ def assess_purchase(query: Offer, ranked: list[RankedOffer]) -> Decision:
             issues.append(f"{label} is missing on at least one listing.")
         elif normalized_left != normalized_right:
             issues.append(f"{label} differs ({query.sku}: {left}, {other.sku}: {right}).")
+    source_accessories = normalized_accessories(query.included_accessories)
+    target_accessories = normalized_accessories(other.included_accessories)
+    if source_accessories is None or target_accessories is None:
+        issues.append("Included accessories are missing on at least one listing.")
+    elif source_accessories != target_accessories:
+        source_description = ", ".join(source_accessories) or "none"
+        target_description = ", ".join(target_accessories) or "none"
+        issues.append(f"Included accessories differ ({query.sku}: {source_description}, {other.sku}: {target_description}).")
     if issues:
         return Decision(candidate, "review", tuple(issues))
-    return Decision(candidate, "equivalent", ("Model, pack, configuration, condition, availability, and warranty agree.",))
+    return Decision(
+        candidate, "equivalent", ("Model, pack, configuration, condition, availability, warranty, and accessories agree.",)
+    )

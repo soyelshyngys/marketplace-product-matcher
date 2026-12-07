@@ -2,7 +2,7 @@ import unittest
 from dataclasses import replace
 
 from fixtures import load_scenarios, load_training
-from product_matcher import Catalog, assess_purchase, fit_ranker
+from product_matcher import Catalog, Offer, assess_purchase, fit_ranker
 from product_matcher.offers import normalize
 
 
@@ -29,6 +29,15 @@ class ProductMatcherTest(unittest.TestCase):
         decision = assess_purchase(case.query, ranked)
         self.assertEqual(decision.status, "review")
         self.assertIn("Pack size differs (FICTION-A-101: 5, FICTION-B-201: 1).", decision.evidence)
+
+    def test_reranker_can_only_reorder_retrieved_candidates(self):
+        case = self.cases["Model code missing from the query"]
+        shortlist = case.catalog.retrieve(case.query, limit=3)
+        reranked = case.catalog.rank(case.query, self.weights, limit=3)
+        self.assertNotEqual(shortlist[0].offer.sku, case.catalog_match)
+        self.assertEqual(reranked[0].offer.sku, case.catalog_match)
+        self.assertCountEqual([row.offer.sku for row in shortlist], [row.offer.sku for row in reranked])
+        self.assertNotEqual(case.catalog.rank(case.query, self.weights, limit=1)[0].offer.sku, case.catalog_match)
 
     def test_missing_or_conflicting_purchase_evidence_goes_to_review(self):
         for name in (
@@ -61,6 +70,29 @@ class ProductMatcherTest(unittest.TestCase):
         decision = assess_purchase(case.query, ranked)
         self.assertEqual(decision.status, "review")
         self.assertIn("Configuration is missing on at least one listing.", decision.evidence)
+
+    def test_missing_accessory_evidence_blocks_work_light_approval(self):
+        case = self.cases["Charger omitted from the declared fields"]
+        ranked = case.catalog.rank(case.query, self.weights)
+        self.assertEqual(ranked[0].offer.sku, case.catalog_match)
+        decision = assess_purchase(case.query, ranked)
+        self.assertEqual(decision.status, "review")
+        self.assertIn("Included accessories are missing on at least one listing.", decision.evidence)
+
+    def test_declared_charger_does_not_match_explicitly_empty_accessories(self):
+        case = self.cases["Charger omitted from the declared fields"]
+        query = replace(case.query, included_accessories=("charger",))
+        target = replace(case.catalog.offers[0], included_accessories=())
+        decision = assess_purchase(query, Catalog((target,)).rank(query, self.weights))
+        self.assertEqual(decision.status, "review")
+        self.assertIn("Included accessories differ (M-A1: charger, M-B1: none).", decision.evidence)
+
+    def test_nonempty_catalog_without_retrieval_signal_returns_no_candidate(self):
+        query = Offer("A", "zzz", "zzz", "Z9")
+        catalog = Catalog((Offer("B", "qqq", "qqq", "Q9"),))
+        self.assertEqual(catalog.rank_by_words(query), [])
+        self.assertEqual(catalog.rank(query, self.weights), [])
+        self.assertIsNone(assess_purchase(query, catalog.rank(query, self.weights)).candidate)
 
     def test_empty_catalog_goes_to_review_without_candidate(self):
         case = self.cases["Same model, different pack"]

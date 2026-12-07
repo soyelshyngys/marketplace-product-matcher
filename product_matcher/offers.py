@@ -15,6 +15,7 @@ class Offer:
     condition: str | None = None
     orderable: bool | None = None
     warranty_months: int | None = None
+    included_accessories: tuple[str, ...] | None = None
 
 
 def normalize(text: str) -> str:
